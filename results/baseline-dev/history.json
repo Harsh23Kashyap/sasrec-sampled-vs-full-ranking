@@ -1,0 +1,120 @@
+[
+ {
+  "epoch": 1,
+  "loss_sum": 287.6785,
+  "seconds": 24.54
+ },
+ {
+  "epoch": 2,
+  "loss_sum": 249.7801,
+  "seconds": 41.49
+ },
+ {
+  "epoch": 3,
+  "loss_sum": 237.0521,
+  "seconds": 44.6
+ },
+ {
+  "epoch": 4,
+  "loss_sum": 226.1927,
+  "seconds": 42.71
+ },
+ {
+  "epoch": 5,
+  "loss_sum": 216.8782,
+  "seconds": 48.64
+ },
+ {
+  "epoch": 6,
+  "loss_sum": 208.3819,
+  "seconds": 30.54
+ },
+ {
+  "epoch": 7,
+  "loss_sum": 201.0947,
+  "seconds": 22.32
+ },
+ {
+  "epoch": 8,
+  "loss_sum": 196.1544,
+  "seconds": 30.49
+ },
+ {
+  "epoch": 9,
+  "loss_sum": 190.6681,
+  "seconds": 38.96
+ },
+ {
+  "epoch": 10,
+  "loss_sum": 185.4601,
+  "seconds": 40.53,
+  "n_users": 3000,
+  "sasrec_full_hit10": 0.035333333333333335,
+  "sasrec_full_ndcg10": 0.015632541035882734,
+  "sasrec_sampled_hit10": 0.6663333333333333,
+  "sasrec_sampled_ndcg10": 0.42158637772634483,
+  "poprec_full_hit10": 0.02,
+  "poprec_full_ndcg10": 0.009680191762714936,
+  "poprec_sampled_hit10": 0.5186666666666667,
+  "poprec_sampled_ndcg10": 0.3066173085846438
+ },
+ {
+  "epoch": 11,
+  "loss_sum": 180.2252,
+  "seconds": 21.86
+ },
+ {
+  "epoch": 12,
+  "loss_sum": 174.4784,
+  "seconds": 22.38
+ },
+ {
+  "epoch": 13,
+  "loss_sum": 170.8393,
+  "seconds": 21.34
+ },
+ {
+  "epoch": 14,
+  "loss_sum": 166.5977,
+  "seconds": 20.07
+ },
+ {
+  "epoch": 15,
+  "loss_sum": 163.3406,
+  "seconds": 23.49
+ },
+ {
+  "epoch": 16,
+  "loss_sum": 159.1811,
+  "seconds": 19.65
+ },
+ {
+  "epoch": 17,
+  "loss_sum": 155.5478,
+  "seconds": 21.85
+ },
+ {
+  "epoch": 18,
+  "loss_sum": 152.3941,
+  "seconds": 29.78
+ },
+ {
+  "epoch": 19,
+  "loss_sum": 150.0146,
+  "seconds": 23.41
+ },
+ {
+  "epoch": 20,
+  "loss_sum": 147.4695,
+  "seconds": 27.58,
+  "n_users": 3000,
+  "sasrec_full_hit10": 0.042333333333333334,
+  "sasrec_full_ndcg10": 0.018863950437444814,
+  "sasrec_sampled_hit10": 0.703,
+  "sasrec_sampled_ndcg10": 0.4639364358208198,
+  "poprec_full_hit10": 0.02,
+  "poprec_full_ndcg10": 0.009680191762714936,
+  "poprec_sampled_hit10": 0.5186666666666667,
+  "poprec_sampled_ndcg10": 0.3066173085846438
+ }
+]

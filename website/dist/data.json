@@ -1,0 +1,360 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 27,000 users on Amazon Games, SASRec's relative NDCG@10 gain over PopRec was 1.219 under full-catalogue ranking (95% interval 1.027 to 1.439) and 0.645 under the paper's 100-negative protocol (0.624 to 0.664).",
+   "display_values": [
+    "27,000",
+    "10",
+    "1.219",
+    "95%",
+    "1.027",
+    "1.439",
+    "0.645",
+    "100",
+    "0.624",
+    "0.664"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The difference D is 0.574 (95% interval 0.383 to 0.792), wholly above the pre-registered margin of 0.20, so the sealed protocol's verdict is supported.",
+   "display_values": [
+    "0.574",
+    "95%",
+    "0.383",
+    "0.792",
+    "0.20"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Under full ranking SASRec hit the true item in the top 10 for 1,440 of 27,000 users and PopRec for 554 of 27,000.",
+   "display_values": [
+    "10",
+    "1,440",
+    "27,000",
+    "554"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Under the sampled protocol SASRec scored Hit@10 0.7050 and NDCG@10 0.4845 against PopRec's 0.5010 and 0.2945; the paper reports 0.7410 and 0.5360 against 0.4724 and 0.2779.",
+   "display_values": [
+    "10",
+    "0.7050",
+    "0.4845",
+    "0.5010",
+    "0.2945",
+    "0.7410",
+    "0.5360",
+    "0.4724",
+    "0.2779"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "A first-order transition count model beat SASRec under full ranking (NDCG@10 0.0499 against 0.0262) but lost to it under sampling (0.3463 against 0.4845).",
+   "display_values": [
+    "10",
+    "0.0499",
+    "0.0262",
+    "0.3463",
+    "0.4845"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "9.9% of sampled negatives were among the 10% most popular items, against 50.9% of test targets.",
+   "display_values": [
+    "9.9%",
+    "10%",
+    "50.9%"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "An independent validator recomputed 38 of 38 quantities and rejected 5 of 5 planted corruptions.",
+   "display_values": [
+    "38",
+    "5"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun gave identical gains, D and verdict, with per-user ranks equal for 27,000 of 27,000 users.",
+   "display_values": [
+    "27,000"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Validation picked the last of four checkpoints, epoch 40, so training had not plateaued; SASRec's sampled Hit@10 is 0.0360 below the paper's.",
+   "display_values": [
+    "40",
+    "0.0360"
+   ]
+  }
+ ],
+ "chart": {
+  "full": {
+   "value": 1.2187920728583972,
+   "low": 1.0273997467391565,
+   "high": 1.438557023852449
+  },
+  "sampled": {
+   "value": 0.644958280328854,
+   "low": 0.6240892792708914,
+   "high": 0.6643375973840713
+  },
+  "difference": {
+   "value": 0.5738337925295431,
+   "low": 0.38317276518429405,
+   "high": 0.7917925389027807
+  },
+  "margin": 0.2,
+  "verdict": "supported"
+ },
+ "catalogue_items": 23715,
+ "sampled_negatives": 100,
+ "groups": {
+  "sampled-only": "SASRec in the top 10 among 100 sampled items, outside it in the full catalogue",
+  "both": "SASRec in the top 10 under both rankings",
+  "transition-ahead": "The transition control in the full top 10 and ahead of SASRec there",
+  "neither": "SASRec outside the top 10 under both rankings"
+ },
+ "cases": [
+  {
+   "user": 4,
+   "target": 14598,
+   "group": "sampled-only",
+   "ranks": {
+    "sasrec": {
+     "full": 1947.0,
+     "sampled": 8.0
+    },
+    "poprec": {
+     "full": 2168.5,
+     "sampled": 4.0
+    },
+    "transition": {
+     "full": 2184.5,
+     "sampled": 5.0
+    }
+   }
+  },
+  {
+   "user": 6,
+   "target": 2,
+   "group": "sampled-only",
+   "ranks": {
+    "sasrec": {
+     "full": 336.0,
+     "sampled": 2.0
+    },
+    "poprec": {
+     "full": 2387.5,
+     "sampled": 7.0
+    },
+    "transition": {
+     "full": 2398.5,
+     "sampled": 7.0
+    }
+   }
+  },
+  {
+   "user": 8,
+   "target": 22145,
+   "group": "sampled-only",
+   "ranks": {
+    "sasrec": {
+     "full": 68.0,
+     "sampled": 0.0
+    },
+    "poprec": {
+     "full": 660.0,
+     "sampled": 6.0
+    },
+    "transition": {
+     "full": 708.0,
+     "sampled": 7.0
+    }
+   }
+  },
+  {
+   "user": 54,
+   "target": 22186,
+   "group": "both",
+   "ranks": {
+    "sasrec": {
+     "full": 4.0,
+     "sampled": 0.0
+    },
+    "poprec": {
+     "full": 270.0,
+     "sampled": 1.0
+    },
+    "transition": {
+     "full": 340.0,
+     "sampled": 2.0
+    }
+   }
+  },
+  {
+   "user": 152,
+   "target": 19062,
+   "group": "both",
+   "ranks": {
+    "sasrec": {
+     "full": 0.0,
+     "sampled": 0.0
+    },
+    "poprec": {
+     "full": 86.5,
+     "sampled": 0.0
+    },
+    "transition": {
+     "full": 12.0,
+     "sampled": 0.0
+    }
+   }
+  },
+  {
+   "user": 176,
+   "target": 22676,
+   "group": "both",
+   "ranks": {
+    "sasrec": {
+     "full": 0.0,
+     "sampled": 0.0
+    },
+    "poprec": {
+     "full": 247.5,
+     "sampled": 1.0
+    },
+    "transition": {
+     "full": 20.0,
+     "sampled": 0.0
+    }
+   }
+  },
+  {
+   "user": 25,
+   "target": 22122,
+   "group": "transition-ahead",
+   "ranks": {
+    "sasrec": {
+     "full": 15.0,
+     "sampled": 0.0
+    },
+    "poprec": {
+     "full": 35.0,
+     "sampled": 0.0
+    },
+    "transition": {
+     "full": 3.0,
+     "sampled": 0.0
+    }
+   }
+  },
+  {
+   "user": 48,
+   "target": 17453,
+   "group": "transition-ahead",
+   "ranks": {
+    "sasrec": {
+     "full": 47.0,
+     "sampled": 0.0
+    },
+    "poprec": {
+     "full": 4937.0,
+     "sampled": 10.0
+    },
+    "transition": {
+     "full": 0.0,
+     "sampled": 0.0
+    }
+   }
+  },
+  {
+   "user": 70,
+   "target": 7126,
+   "group": "transition-ahead",
+   "ranks": {
+    "sasrec": {
+     "full": 9227.0,
+     "sampled": 42.0
+    },
+    "poprec": {
+     "full": 5840.0,
+     "sampled": 20.0
+    },
+    "transition": {
+     "full": 5.0,
+     "sampled": 0.0
+    }
+   }
+  },
+  {
+   "user": 1,
+   "target": 19263,
+   "group": "neither",
+   "ranks": {
+    "sasrec": {
+     "full": 8682.0,
+     "sampled": 29.0
+    },
+    "poprec": {
+     "full": 8047.5,
+     "sampled": 22.5
+    },
+    "transition": {
+     "full": 8047.5,
+     "sampled": 22.5
+    }
+   }
+  },
+  {
+   "user": 2,
+   "target": 22514,
+   "group": "neither",
+   "ranks": {
+    "sasrec": {
+     "full": 17857.0,
+     "sampled": 80.0
+    },
+    "poprec": {
+     "full": 12226.5,
+     "sampled": 53.0
+    },
+    "transition": {
+     "full": 12235.5,
+     "sampled": 53.0
+    }
+   }
+  },
+  {
+   "user": 3,
+   "target": 17140,
+   "group": "neither",
+   "ranks": {
+    "sasrec": {
+     "full": 3849.0,
+     "sampled": 19.0
+    },
+    "poprec": {
+     "full": 10411.0,
+     "sampled": 49.5
+    },
+    "transition": {
+     "full": 10411.0,
+     "sampled": 49.5
+    }
+   }
+  }
+ ],
+ "per_user_sha256": "85ef90e8dfbafec485d9d2afa8ba30bdee3b391886017da295bdfe58dddbc138",
+ "data_sha256": "7ee4b312be0ed2cd672c4fba04f87877a5bf8ef892e67e57db154aa8ac43e711"
+}

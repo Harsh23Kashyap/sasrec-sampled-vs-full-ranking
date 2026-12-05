@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-097-prefs"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "select a case where both rankings hit", "actions": [{"click": "#case-list .case-group:nth-child(2) button.case"}], "expect": [{"text": ["#case-group", "under both rankings"]}, {"count": ["#case-list button[aria-pressed=true]", 1]}]},
+    {"name": "compare against the transition control", "actions": [{"click": "input[name=cmp][value=transition]"}], "expect": [{"text": ["#rank-table", "Transition control"]}, {"text": ["#case-reading", "full catalogue"]}]},
+    {"name": "open the evidence disclosure", "actions": [{"click": "details:nth-of-type(5) summary"}], "expect": [{"visible": "#claim-c7"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

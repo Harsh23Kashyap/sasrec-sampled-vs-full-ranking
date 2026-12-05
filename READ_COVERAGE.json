@@ -1,0 +1,150 @@
+{
+ "paper": {
+  "title": "Self-Attentive Sequential Recommendation",
+  "version": "arXiv 1808.09781v1",
+  "url": "https://arxiv.org/abs/1808.09781v1",
+  "pdf_sha256": "d58f18384a055a265f5ecf2776ed28e8a745c0d9a183db078449249599bf604a"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "I Introduction",
+  "III Methodology (A to G)",
+  "IV Experiments: research questions",
+  "IV-A Datasets and Table II",
+  "IV-B Comparison Methods",
+  "IV-C Implementation Details",
+  "IV-D Evaluation Metrics",
+  "IV-E Recommendation Performance and Table III",
+  "IV-F Ablation Study and Table IV",
+  "IV-G Training Efficiency and Scalability (limitations on long sequences)",
+  "V Conclusion (future work)"
+ ],
+ "sections_skimmed": [
+  "II Related Work",
+  "IV-H Visualizing Attention Weights",
+  "References"
+ ],
+ "pages_total": 10,
+ "pages_read": 8,
+ "pages_skimmed": 2,
+ "pages_read_list": [
+  1,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "pages_skimmed_list": [
+  2,
+  10
+ ],
+ "figures_total": 10,
+ "figures_inspected": [
+  {
+   "id": "Table III",
+   "page": 7,
+   "how": "rendered as image at 120 dpi and read; values match the text extraction"
+  },
+  {
+   "id": "Table II",
+   "page": 6,
+   "how": "text extraction; Games row checked against the local data file"
+  },
+  {
+   "id": "Table IV",
+   "page": 8,
+   "how": "text extraction"
+  },
+  {
+   "id": "Table V",
+   "page": 9,
+   "how": "text extraction"
+  },
+  {
+   "id": "Figure 1",
+   "page": 1,
+   "how": "text extraction of labels only"
+  }
+ ],
+ "figures_not_inspected": [
+  {
+   "id": "Figure 2",
+   "reason": "NDCG versus d sweep, not the reproduced result"
+  },
+  {
+   "id": "Figure 3",
+   "reason": "GPU wall-clock study, out of scope"
+  },
+  {
+   "id": "Figure 4",
+   "reason": "attention heatmaps, not reproduced"
+  },
+  {
+   "id": "Figure 5",
+   "reason": "attention between movie categories, not reproduced"
+  }
+ ],
+ "code": {
+  "repo": "https://github.com/pmixer/SASRec.pytorch",
+  "commit": "26a8fa880f312c3700f8dcca5512d5854b257f4e",
+  "license": "Apache-2.0",
+  "files_read": [
+   {
+    "path": "python/main.py",
+    "lines": 152
+   },
+   {
+    "path": "python/model.py",
+    "lines": 122
+   },
+   {
+    "path": "python/utils.py",
+    "lines": 220
+   },
+   {
+    "path": "README.md",
+    "lines": 54
+   }
+  ],
+  "reference_repo": {
+   "repo": "https://github.com/kang205/SASRec",
+   "commit": "e3738967fddab206d6eeb4fda433e7a7034dd8b1",
+   "license": "Apache-2.0",
+   "files_read": [
+    {
+     "path": "README.md",
+     "lines": 67
+    },
+    {
+     "path": "LICENSE",
+     "lines": 201
+    }
+   ]
+  }
+ },
+ "excluded": [
+  {
+   "path": "kang205/SASRec model.py, modules.py, main.py",
+   "reason": "TensorFlow 1.12 and Python 2; the PyTorch port is the reproduced code path"
+  },
+  {
+   "path": "pmixer/SASRec.pytorch rust/ and latex/",
+   "reason": "not on the reproduced code path"
+  },
+  {
+   "path": "data/Beauty.txt, data/Steam.txt, data/ml-1m.txt",
+   "reason": "only the Games row of Table III is reproduced"
+  }
+ ],
+ "open_questions": [
+  "Table IV reports default SASRec NDCG@10 0.3142 on Beauty while Table III reports 0.3219; the paper does not explain the gap (Games agrees at 0.5360 in both).",
+  "The paper tunes on validation and stops after 20 epochs without improvement; the PyTorch main.py keeps the maximum test score seen at any evaluation, which selects on test. The reproduction must select by validation.",
+  "The port's evaluate() excludes only training items from the 100 sampled negatives, not the validation item; the paper does not say which items are excluded.",
+  "The port evaluates on a random 10,000 of 31,013 users each time; the paper does not state whether it subsampled users.",
+  "The port uses post-norm by default (norm_first off); the paper describes pre-norm g(x) = x + Dropout(g(LayerNorm(x)))."
+ ]
+}

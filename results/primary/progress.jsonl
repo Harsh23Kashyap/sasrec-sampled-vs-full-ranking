@@ -1,0 +1,4 @@
+{"epoch": 10, "dev_valid_sampled_ndcg10": 0.42158637772634483}
+{"epoch": 20, "dev_valid_sampled_ndcg10": 0.4639364358208198}
+{"epoch": 30, "dev_valid_sampled_ndcg10": 0.48797673731727936}
+{"epoch": 40, "dev_valid_sampled_ndcg10": 0.516309824191262}

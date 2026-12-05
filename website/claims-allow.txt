@@ -1,0 +1,5 @@
+# Structural numbers: publication year, arXiv id, license versions
+2018
+1808.09781
+2.0
+4.0

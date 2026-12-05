@@ -1,0 +1,9 @@
+{
+ "slug": "study-097",
+ "institution": "University of California San Diego",
+ "area": "recommender systems: sampled versus full-catalogue evaluation of sequential recommenders",
+ "accent": "#660011",
+ "type_pairing": "Baskerville headings / Gill Sans text and labels / Menlo ranks and figures",
+ "archetype": "two-column first screen with the question and finding beside one saved case's rank rulers, then a case bench with a comparison choice, rank table and export, then one interval chart and labelled disclosures",
+ "signature": "two rank rulers on one log axis for one real user: a sampled stub ending after 100 items above the full-catalogue ruler, the top-10 cut as an oxblood margin rule, SASRec as a filled dot and the comparison model as a hollow ring"
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>SASRec against popularity, ranked two ways</title>
+  <meta name="description" content="An independent study of SASRec on Amazon Games: the paper's 100-item sampled ranking next to a full-catalogue ranking, with a case bench for real users.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json, written from the validated run; check your connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="question">
+        <div class="hero-text">
+          <p class="kicker">Kang and McAuley, Self-Attentive Sequential Recommendation, ICDM 2018</p>
+          <h1 id="question">Does ranking against 100 sampled items change how far SASRec beats popularity?</h1>
+          <h2 class="setting">What the paper showed, among 100 sampled items</h2>
+          <p>On Amazon Games the paper ranks each user's held-out next item against 100 sampled items. SASRec reaches Hit@10 <span class="fig">0.7410</span> and NDCG@10 <span class="fig">0.5360</span>; the popularity baseline PopRec reaches <span class="fig">0.4724</span> and <span class="fig">0.2779</span>.</p>
+          <h2 class="setting">Our rerun of that protocol</h2>
+          <p>On the same split the ordering holds: SASRec Hit@10 <span class="fig">0.7050</span> against PopRec <span class="fig">0.5010</span>, over <span class="fig">27,000</span> users.</p>
+          <h2 class="setting">Our study: the same users, ranked against the full catalogue and against 100 sampled items</h2>
+          <p id="hero-finding"></p>
+          <p><a class="action" href="#bench">Inspect a real user's ranks</a></p>
+        </div>
+        <figure class="hero-case" aria-labelledby="hero-case-caption">
+          <div id="hero-rulers" class="viz" role="region" aria-label="Rank rulers for the saved case" tabindex="0"></div>
+          <figcaption id="hero-case-caption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="paper" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper</h2>
+        <div class="two-col">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>SASRec predicts the next item a user will pick from the items they picked before, in order. A self-attention layer lets each position weigh every earlier item, so the model can lean on a long history when it has one and on the last few items when it does not.</p>
+            <h3>How it was measured</h3>
+            <p>For each user the last item is held out for test and the one before it for validation. The true test item is ranked against 100 items the user never interacted with, drawn at random, and the score is Hit@10 (is it in the top 10) and NDCG@10 (how high in the top 10).</p>
+          </div>
+          <div>
+            <h3>Reproduction under the paper's protocol (100 sampled items)</h3>
+            <p id="claim-c4"></p>
+            <p id="claim-c9"></p>
+            <p class="note">We trained for a fixed 40 epochs on a CPU instead of the paper's early-stopping rule.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="study" aria-labelledby="study-h">
+        <h2 id="study-h">Our study: full-catalogue ranking on the same split</h2>
+        <p class="lede">The question was whether SASRec's relative NDCG@10 gain over PopRec stays the same when the true item is ranked against every item instead of 100 sampled ones. The test was sealed before the run, with a margin of 0.20 on the difference D between the two gains.</p>
+        <div class="two-col">
+          <div>
+            <h3>Relative gain under both rankings</h3>
+            <p id="claim-c1"></p>
+            <p id="claim-c2"></p>
+            <h3>Full ranking: how many users had a hit</h3>
+            <p id="claim-c3"></p>
+          </div>
+          <div>
+            <h3>Where the sampled items come from</h3>
+            <p id="claim-c6"></p>
+            <p>The sealed hypothesis named this mechanism: most sampled items are rare, so a popular true item clears them under either model and the gap between the models narrows. The check is consistent with it; it does not prove it.</p>
+            <h3>A transition count control, under both rankings</h3>
+            <p id="claim-c5"></p>
+            <p class="note">The paper did not test this control, and our SASRec had a fixed training budget, so this is a difference in setup, not a test of the paper's numbers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Case bench: one user's true item, ranked two ways</h2>
+        <p class="lede">Pick a saved user from the primary run, choose what to compare SASRec against, and read where each model puts the true item. Every rank here is a row of the validated per-user file.</p>
+        <div class="bench-grid">
+          <div class="cases">
+            <h3 id="cases-h">Saved cases</h3>
+            <div id="case-list" role="group" aria-labelledby="cases-h"></div>
+          </div>
+          <div class="inspect">
+            <fieldset class="compare">
+              <legend>Compare SASRec against</legend>
+              <label><input type="radio" name="cmp" value="poprec" checked> PopRec (popularity)</label>
+              <label><input type="radio" name="cmp" value="transition"> Transition count control</label>
+            </fieldset>
+            <h3 id="case-title"></h3>
+            <p id="case-group" class="muted"></p>
+            <div id="bench-rulers" class="viz" role="region" aria-label="Rank rulers for the selected user" tabindex="0"></div>
+            <div class="scroll-region" role="region" aria-label="Ranks for the selected user" tabindex="0">
+              <table id="rank-table"></table>
+            </div>
+            <p id="case-reading"></p>
+            <div class="actions">
+              <button id="export" type="button">Export this case card</button>
+              <button id="play" type="button">Play through the saved cases</button>
+              <button id="pause" type="button" hidden>Pause</button>
+              <span id="playstate" class="muted" aria-live="polite">paused</span>
+            </div>
+            <p class="muted small">The case card is a JSON file with the ranks, the package version, the data hash and the claim ids. <code>python3 website/tools/check_export.py card.json</code> checks it against the published data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Relative NDCG@10 gain over PopRec, full ranking against 100 sampled items</h2>
+        <figure>
+          <div id="gain-chart" class="viz" role="region" aria-label="Gain interval chart" tabindex="0"></div>
+          <figcaption id="chart-caption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>What the application does</summary>
+          <p>The bench shows saved users from the primary run, the first three in file order in each of four patterns. For each it draws the true item's rank under SASRec and one comparison model, among 100 sampled items and among the full catalogue, on one log axis with the top-10 cut marked. The export writes a case card that the bundled checker ties back to the published data and, when the results folder is present, to the per-user file.</p>
+        </details>
+        <details>
+          <summary>What we extended and measured</summary>
+          <p>We added the full-catalogue ranking, the difference D between the two relative gains with a bootstrap interval, and the transition count control. All three were fixed in a sealed protocol before the primary run.</p>
+        </details>
+        <details>
+          <summary>What we reproduced</summary>
+          <p>SASRec and PopRec on Amazon Games under the paper's 100-item sampled protocol, Hit@10 and NDCG@10. The model class is the PyTorch port by pmixer, Apache License 2.0.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>One dataset, one trained SASRec with a 40-epoch budget, one training seed, CPU only. PopRec counts training and validation items, which may differ from the paper's implementation. Items recur across users and the bootstrap does not model that. Nothing here speaks to the other three datasets in the paper's Table III.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p id="claim-c7"></p>
+          <p id="claim-c8"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Wang-Cheng Kang and Julian McAuley, Self-Attentive Sequential Recommendation, ICDM 2018, <a href="https://arxiv.org/abs/1808.09781">arXiv 1808.09781</a>.</li>
+            <li>Original code: <a href="https://github.com/kang205/SASRec">kang205/SASRec</a>. Model class copied from <a href="https://github.com/pmixer/SASRec.pytorch">pmixer/SASRec.pytorch</a>, Apache License 2.0.</li>
+            <li>Data: the Amazon Games sequences shipped with that repository; not copied into this site.</li>
+            <li>Interface review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Self-Attentive Sequential Recommendation (Kang and McAuley); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

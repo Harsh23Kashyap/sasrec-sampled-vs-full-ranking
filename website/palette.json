@@ -1,0 +1,20 @@
+{
+ "pairs": [
+  {"name": "light text on page", "fg": "#1d1b18", "bg": "#fbfaf7", "kind": "text"},
+  {"name": "light text on surface", "fg": "#1d1b18", "bg": "#f2efe8", "kind": "text"},
+  {"name": "light muted on page", "fg": "#5c574f", "bg": "#fbfaf7", "kind": "text"},
+  {"name": "light muted on surface", "fg": "#5c574f", "bg": "#f2efe8", "kind": "text"},
+  {"name": "light accent on page", "fg": "#660011", "bg": "#fbfaf7", "kind": "text"},
+  {"name": "light accent on surface", "fg": "#660011", "bg": "#f2efe8", "kind": "ui"},
+  {"name": "light selected button text", "fg": "#fbfaf7", "bg": "#1d1b18", "kind": "text"},
+  {"name": "light ruler line on surface", "fg": "#5c574f", "bg": "#f2efe8", "kind": "ui"},
+  {"name": "dark text on page", "fg": "#ece8df", "bg": "#16140f", "kind": "text"},
+  {"name": "dark text on surface", "fg": "#ece8df", "bg": "#211e18", "kind": "text"},
+  {"name": "dark muted on page", "fg": "#a9a293", "bg": "#16140f", "kind": "text"},
+  {"name": "dark muted on surface", "fg": "#a9a293", "bg": "#211e18", "kind": "text"},
+  {"name": "dark accent on page", "fg": "#e7a3ab", "bg": "#16140f", "kind": "text"},
+  {"name": "dark accent on surface", "fg": "#e7a3ab", "bg": "#211e18", "kind": "ui"},
+  {"name": "dark selected button text", "fg": "#16140f", "bg": "#ece8df", "kind": "text"},
+  {"name": "dark ruler line on surface", "fg": "#a9a293", "bg": "#211e18", "kind": "ui"}
+ ]
+}

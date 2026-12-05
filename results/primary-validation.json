@@ -1,0 +1,241 @@
+{
+ "validator": "validate/validate_primary.py",
+ "inputs": {
+  "results/primary/per_user.jsonl": "85ef90e8dfbafec485d9d2afa8ba30bdee3b391886017da295bdfe58dddbc138",
+  "results/primary/summary.json": "e69ef8ea0f17517f663fdec74e6e160eec85d53b648af6d5b16632f107817963",
+  "results/receipts/primary.json.gz": "1176d2f2dcf3959fae45321e4da0534ad6fb7e830427fc72b438f25f4be2a910",
+  "Video.txt": "b7376fe24430743f411dc7f567285657b2adb3f74361cc7ba0aee94f3024b651"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row order ascending by user",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort users distinct",
+   "ok": true,
+   "detail": "27000 of 27000"
+  },
+  {
+   "name": "cohort size 27,000",
+   "ok": true,
+   "detail": "27000"
+  },
+  {
+   "name": "users with a test item = 30,629",
+   "ok": true,
+   "detail": "30629"
+  },
+  {
+   "name": "cohort drawn from users with a test item",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "target is each user's last action (test split)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "sampled ranks in [0, 100]",
+   "ok": true,
+   "detail": "0 out of range"
+  },
+  {
+   "name": "full ranks within the candidate count",
+   "ok": true,
+   "detail": "0 out of range"
+  },
+  {
+   "name": "ranks are whole or half (ties count as half)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sasrec full Hit@10",
+   "ok": true,
+   "detail": "0.053333"
+  },
+  {
+   "name": "sasrec full NDCG@10",
+   "ok": true,
+   "detail": "0.026217"
+  },
+  {
+   "name": "sasrec sampled Hit@10",
+   "ok": true,
+   "detail": "0.705037"
+  },
+  {
+   "name": "sasrec sampled NDCG@10",
+   "ok": true,
+   "detail": "0.484451"
+  },
+  {
+   "name": "sasrec full-hit users",
+   "ok": true,
+   "detail": "1440"
+  },
+  {
+   "name": "poprec full Hit@10",
+   "ok": true,
+   "detail": "0.020519"
+  },
+  {
+   "name": "poprec full NDCG@10",
+   "ok": true,
+   "detail": "0.011816"
+  },
+  {
+   "name": "poprec sampled Hit@10",
+   "ok": true,
+   "detail": "0.501000"
+  },
+  {
+   "name": "poprec sampled NDCG@10",
+   "ok": true,
+   "detail": "0.294507"
+  },
+  {
+   "name": "poprec full-hit users",
+   "ok": true,
+   "detail": "554"
+  },
+  {
+   "name": "transition full Hit@10",
+   "ok": true,
+   "detail": "0.081889"
+  },
+  {
+   "name": "transition full NDCG@10",
+   "ok": true,
+   "detail": "0.049861"
+  },
+  {
+   "name": "transition sampled Hit@10",
+   "ok": true,
+   "detail": "0.527704"
+  },
+  {
+   "name": "transition sampled NDCG@10",
+   "ok": true,
+   "detail": "0.346292"
+  },
+  {
+   "name": "transition full-hit users",
+   "ok": true,
+   "detail": "2211"
+  },
+  {
+   "name": "G_full",
+   "ok": true,
+   "detail": "1.218792"
+  },
+  {
+   "name": "G_sampled",
+   "ok": true,
+   "detail": "0.644958"
+  },
+  {
+   "name": "D (primary endpoint)",
+   "ok": true,
+   "detail": "0.573834"
+  },
+  {
+   "name": "D against transition model",
+   "ok": true,
+   "detail": "-0.873166"
+  },
+  {
+   "name": "reported interval contains D",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verdict follows the protocol rule",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "ordering: SASRec sampled NDCG@10 above PopRec",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "independent bootstrap interval for D within 0.03 of reported",
+   "ok": true,
+   "detail": "0.3810 to 0.7897"
+  },
+  {
+   "name": "independent verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "targets in top 10% popular within 0.01",
+   "ok": true,
+   "detail": "0.5068"
+  },
+  {
+   "name": "Video.txt sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt input hash matches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt exit 0 and not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt stdout equals summary.json",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two per-user rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: one SASRec full rank set to 0",
+   "rejected": true
+  },
+  {
+   "name": "membership change: replace one cohort user with an outside user",
+   "rejected": true
+  },
+  {
+   "name": "label flip: change one test target item",
+   "rejected": true
+  },
+  {
+   "name": "verdict flip in summary.json",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.5738337925295431,
+  "G_full": 1.2187920728583972,
+  "G_sampled": 0.644958280328854,
+  "D_vs_transition": -0.8731658654665941,
+  "verdict": "supported",
+  "D_ci95_independent": [
+   0.3810302052305814,
+   0.789714725918914
+  ],
+  "targets_in_top": 0.5068148148148148
+ },
+ "not_checked": [
+  "exact cohort draw with seed 11 (the producer's RNG call sequence is not in PROTOCOL.md)",
+  "negatives_in_top share (the sampled negatives were not saved)",
+  "the bootstrap interval bit for bit (own RNG; compared within 0.03)"
+ ]
+}
