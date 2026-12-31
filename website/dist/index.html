@@ -7,8 +7,6 @@
   <meta name="color-scheme" content="light dark">
   <title>SASRec against popularity, ranked two ways</title>
   <meta name="description" content="An independent study of SASRec on Amazon Games: the paper's 100-item sampled ranking next to a full-catalogue ranking, with a case bench for real users.">
-  <script type="module" crossorigin src="/sasrec-sampled-vs-full-ranking/assets/main-DgxSZvkV.js"></script>
-  <link rel="stylesheet" crossorigin href="/sasrec-sampled-vs-full-ranking/assets/main-DOZnb022.css">
 <style id="study-focus-visibility">
 @layer study-focus-visibility {
   :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
@@ -18,6 +16,8 @@
   }
 }
 </style>
+  <script type="module" crossorigin src="/sasrec-sampled-vs-full-ranking/assets/main-DgxSZvkV.js"></script>
+  <link rel="stylesheet" crossorigin href="/sasrec-sampled-vs-full-ranking/assets/main-DOZnb022.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
       <section class="hero" aria-labelledby="question">
         <div class="hero-text">
           <p class="kicker">Kang and McAuley, Self-Attentive Sequential Recommendation, ICDM 2018</p>
-          <h1 id="question">Does ranking against 100 sampled items change how far SASRec beats popularity?</h1>
+          <h1 id="question">How much does SASRec gain over popularity when we rank every item?</h1>
           <h2 class="setting">What the paper showed, among 100 sampled items</h2>
           <p>On Amazon Games the paper ranks each user's held-out next item against 100 sampled items. SASRec reaches Hit@10 <span class="fig">0.7410</span> and NDCG@10 <span class="fig">0.5360</span>; the popularity baseline PopRec reaches <span class="fig">0.4724</span> and <span class="fig">0.2779</span>.</p>
           <h2 class="setting">Our rerun of that protocol</h2>
@@ -113,7 +113,7 @@
               <button id="pause" type="button" hidden>Pause</button>
               <span id="playstate" class="muted" aria-live="polite">paused</span>
             </div>
-            <p class="muted small">The case card is a JSON file with the ranks, the package version, the data hash and the claim ids. <code>python3 website/tools/check_export.py card.json</code> checks it against the published data.</p>
+            <p class="muted small">The case card includes the ranks and identifies the data behind them. <a href="https://github.com/Harsh23Kashyap/sasrec-sampled-vs-full-ranking/blob/main/website/tools/check_export.py">Check the card against the published data</a>.</p>
           </div>
         </div>
       </section>
