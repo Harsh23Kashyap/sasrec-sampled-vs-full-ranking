@@ -1,5 +1,7 @@
 # SASRec under sampled and full-catalogue ranking
 
+[Study website](https://harsh23kashyap.github.io/sasrec-sampled-vs-full-ranking/)
+
 An independent study of Kang and McAuley, "Self-Attentive Sequential Recommendation" (ICDM 2018, arXiv 1808.09781v1), on the Amazon Games data from its Table III.
 
 ## Question
