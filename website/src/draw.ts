@@ -63,8 +63,11 @@ export function rulers(c: Case, cmp: Model, catalogue: number, idBase: string): 
   </table>`;
 }
 
-export function gainChart(ch: Chart): string {
-  const lo = 0, hi = 1.6, X0 = 150, X1 = W - 24;
+function gainPlot(ch: Chart, compact: boolean): string {
+  const width = compact ? 280 : W, height = compact ? 270 : 204;
+  const lo = 0, hi = 1.6, X0 = compact ? 18 : 150, X1 = width - 24;
+  const axis = compact ? 246 : 172;
+  const id = compact ? "gain-phone" : "gain";
   const x = (v: number) => X0 + ((v - lo) / (hi - lo)) * (X1 - X0);
   const rows: [string, Interval, string][] = [
     ["Full ranking", ch.full, "G full"],
@@ -72,23 +75,27 @@ export function gainChart(ch: Chart): string {
     ["Difference D", ch.difference, "D"],
   ];
   const body = rows.map(([label, iv], i) => {
-    const y = 44 + i * 52;
+    const y = compact ? 53 + i * 66 : 44 + i * 52;
     const cls = i === 2 ? "iv iv-d" : "iv";
-    return `<text x="0" y="${y + 5}" class="c-label">${label}</text>
+    return `<text x="${compact ? X0 : 0}" y="${compact ? y - 18 : y + 5}" class="c-label">${label}</text>
       <line x1="${x(iv.low)}" y1="${y}" x2="${x(iv.high)}" y2="${y}" class="${cls}"/>
       <line x1="${x(iv.low)}" y1="${y - 6}" x2="${x(iv.low)}" y2="${y + 6}" class="${cls}"/>
       <line x1="${x(iv.high)}" y1="${y - 6}" x2="${x(iv.high)}" y2="${y + 6}" class="${cls}"/>
       <circle cx="${x(iv.value)}" cy="${y}" r="5" class="iv-dot"/>
-      <text x="${x(iv.value)}" y="${y - 12}" class="c-val" text-anchor="middle">${iv.value.toFixed(3)} (${iv.low.toFixed(3)} to ${iv.high.toFixed(3)})</text>`;
+      <text x="${compact ? X0 : x(iv.value)}" y="${compact ? y + 23 : y - 12}" class="c-val" text-anchor="${compact ? "start" : "middle"}">${iv.value.toFixed(3)} (${iv.low.toFixed(3)} to ${iv.high.toFixed(3)})</text>`;
   }).join("");
-  const ticks = [0, 0.4, 0.8, 1.2, 1.6].map((t) => `<line x1="${x(t)}" y1="172" x2="${x(t)}" y2="178" class="r-tick"/><text x="${x(t)}" y="194" class="r-tick-label" text-anchor="middle">${t.toFixed(1)}</text>`).join("");
+  const ticks = [0, 0.4, 0.8, 1.2, 1.6].map((t) => `<line x1="${x(t)}" y1="${axis}" x2="${x(t)}" y2="${axis + 6}" class="r-tick"/><text x="${x(t)}" y="${axis + 21}" class="r-tick-label" text-anchor="middle">${t.toFixed(1)}</text>`).join("");
   const desc = `Relative NDCG@10 gain of SASRec over PopRec with 95% intervals. Full ranking ${ch.full.value.toFixed(3)}, 100 sampled items ${ch.sampled.value.toFixed(3)}, difference ${ch.difference.value.toFixed(3)} from ${ch.difference.low.toFixed(3)} to ${ch.difference.high.toFixed(3)}, against a margin of ${ch.margin.toFixed(2)}. Verdict: ${ch.verdict}.`;
-  return `<svg viewBox="0 0 ${W} 204" role="img" aria-labelledby="gain-t gain-d" class="gain">
-    <title id="gain-t">Relative gain over PopRec under each ranking, and their difference</title><desc id="gain-d">${desc}</desc>
-    <line x1="${x(0)}" y1="16" x2="${x(0)}" y2="172" class="axis0"/>
-    <line x1="${x(ch.margin)}" y1="16" x2="${x(ch.margin)}" y2="172" class="cut"/>
-    <text x="${x(ch.margin) + 6}" y="168" class="cut-label">margin ${ch.margin.toFixed(2)}</text>
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" class="gain ${compact ? "compact" : "wide"}">
+    <title id="${id}-t">Relative gain over PopRec under each ranking, and their difference</title><desc id="${id}-d">${desc}</desc>
+    <line x1="${x(0)}" y1="16" x2="${x(0)}" y2="${axis}" class="axis0"/>
+    <line x1="${x(ch.margin)}" y1="16" x2="${x(ch.margin)}" y2="${axis}" class="cut"/>
+    <text x="${x(ch.margin) + 6}" y="${axis - 6}" class="cut-label">margin ${ch.margin.toFixed(2)}</text>
     ${body}
     ${ticks}
   </svg>`;
+}
+
+export function gainChart(ch: Chart): string {
+  return gainPlot(ch, false) + gainPlot(ch, true);
 }

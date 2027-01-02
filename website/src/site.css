@@ -125,3 +125,10 @@ footer p { margin: 0 0 0.25rem; }
   }
   .rank-dot.ring { background: transparent; }
 }
+
+.gain.compact { display: none; }
+@media (max-width: 760px) {
+  .gain.wide { display: none; }
+  .viz svg.gain.compact { display: block; min-width: 0; max-width: 30rem; margin-inline: auto; }
+  .gain.compact :is(.c-val, .cut-label, .r-tick-label) { font-size: 14px; }
+}
