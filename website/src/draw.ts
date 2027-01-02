@@ -52,7 +52,15 @@ export function rulers(c: Case, cmp: Model, catalogue: number, idBase: string): 
     ${marks}
     ${tickMarks}
     <text x="${W - R}" y="218" class="r-tick-label" text-anchor="end">items scored above the true item, log scale</text>
-  </svg>`;
+  </svg>
+  <table class="mobile-rank-values">
+    <caption>Items scored above the true item. The shaded area marks the top 10 on each log-scale ruler.</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Sampled</th><th scope="col">Full</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="rank-dot" aria-hidden="true"></span>SASRec</th><td>${fmt(s.sampled)}</td><td>${fmt(s.full)}</td></tr>
+      <tr><th scope="row"><span class="rank-dot ring" aria-hidden="true"></span>${MODEL_NAMES[cmp]}</th><td>${fmt(o.sampled)}</td><td>${fmt(o.full)}</td></tr>
+    </tbody>
+  </table>`;
 }
 
 export function gainChart(ch: Chart): string {
